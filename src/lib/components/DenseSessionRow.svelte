@@ -279,6 +279,7 @@
 		font-size: 0.9em;
 		font-weight: 700;
 		letter-spacing: 0.06em;
+		border-radius: var(--radius-sm);
 		color: var(--tone);
 		background: color-mix(in srgb, var(--tone) 14%, transparent);
 		border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
@@ -296,7 +297,7 @@
 	.row.connecting .chip { color: var(--text-secondary); }
 
 	.title {
-		min-width: 0;
+		min-width: 6ch;
 		flex: 0 1 auto;
 		overflow: hidden;
 		white-space: nowrap;
@@ -324,7 +325,8 @@
 
 	.meta {
 		margin-left: auto;
-		flex-shrink: 0;
+		flex-shrink: 1;
+		min-width: 0;
 		display: inline-flex;
 		align-items: center;
 		gap: 7px;
@@ -429,10 +431,12 @@
 	   gives up detail sooner instead of squeezing the title. */
 	@container tile (max-width: 56em) {
 		.branch { display: none; }
+		.prov { display: none; }
 	}
 
 	@container tile (max-width: 42em) {
 		.away { display: none; }
+		.cost { display: none; }
 	}
 
 	@container tile (max-width: 38em) {

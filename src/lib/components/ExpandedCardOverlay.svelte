@@ -923,7 +923,7 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		cursor: pointer;
-		transition: all 0.15s ease;
+		transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 		width: 100%;
 	}
 

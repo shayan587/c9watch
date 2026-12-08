@@ -240,7 +240,7 @@
 		height: 28px;
 		padding: 0;
 		border: none;
-		border-radius: 2px;
+		border-radius: var(--radius-sm);
 		background: transparent;
 		color: var(--text-muted);
 		cursor: pointer;
@@ -359,8 +359,8 @@
 	.session-card {
 		display: flex;
 		flex-direction: column;
-		gap: 3px;
-		padding: 9px 16px;
+		gap: 4px;
+		padding: 11px 16px;
 		border: none;
 		border-bottom: 1px solid var(--border-muted);
 		background: transparent;
@@ -381,7 +381,8 @@
 	}
 
 	.session-card:focus-visible {
-		outline: none;
+		outline: 1px solid var(--border-focus);
+		outline-offset: -2px;
 	}
 
 	.card-top {
@@ -391,15 +392,15 @@
 	}
 
 	.session-dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 0;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
 		flex-shrink: 0;
 	}
 
 	.session-project {
 		flex: 1;
-		font-size: 12px;
+		font-size: 13px;
 		font-weight: 600;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -419,21 +420,24 @@
 	}
 
 	.card-title {
-		font-size: 11px;
+		font-size: 12px;
 		color: var(--text-secondary);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
 		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		padding-left: 14px;
+		line-height: 1.4;
+		padding-left: 16px;
 	}
 
 	.card-latest {
-		font-size: 10px;
+		font-size: 11px;
 		color: var(--text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		padding-left: 14px;
+		padding-left: 16px;
 	}
 
 </style>

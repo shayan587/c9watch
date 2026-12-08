@@ -320,7 +320,6 @@
 		font-family: var(--font-mono);
 		font-size: 13px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -341,7 +340,7 @@
 		background: var(--bg-card);
 		color: var(--text-primary);
 		cursor: pointer;
-		transition: all 0.15s ease;
+		transition: background-color var(--transition-fast), border-color var(--transition-fast);
 		min-height: 0;
 		min-width: 0;
 	}
@@ -355,7 +354,6 @@
 		font-family: var(--font-mono);
 		font-size: 14px;
 		font-weight: 600;
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 	}
 
@@ -377,7 +375,6 @@
 		font-family: var(--font-mono);
 		font-size: 11px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 	}
 
@@ -414,7 +411,6 @@
 		color: var(--text-secondary);
 		font-family: var(--font-mono);
 		font-size: 13px;
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		cursor: pointer;
 		min-height: 0;
@@ -435,7 +431,6 @@
 		font-family: var(--font-mono);
 		font-size: 13px;
 		font-weight: 600;
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		cursor: pointer;
 		min-height: 0;
@@ -497,7 +492,6 @@
 		font-family: var(--font-mono);
 		font-size: 13px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 	}
 

@@ -114,11 +114,11 @@
 		border: 1px solid rgba(255, 102, 0, 0.3);
 		color: var(--accent-amber);
 		padding: 6px 16px;
-		border-radius: 6px;
+		border-radius: var(--radius-md);
 		font-size: 13px;
 		font-weight: 500;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color var(--transition-fast), border-color var(--transition-fast);
 		white-space: nowrap;
 	}
 

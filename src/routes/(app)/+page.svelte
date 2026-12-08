@@ -604,6 +604,7 @@
 		</div>
 		<SubscriptionUsage showPercentage={isFullscreen} />
 		<div class="global-provider-filter"><ProviderFilter compact variant="select" /></div>
+		<span class="tab-divider" aria-hidden="true"></span>
 		<button
 			class="tab-btn"
 			class:active={activeTab === 'settings'}
@@ -630,7 +631,7 @@
 	</main>
 	{:else if activeTab === 'settings'}
 	<main class="grid-container history-main settings-main" in:fadeIn>
-		<SettingsTab />
+		<SettingsTab {demoActive} ontoggledemo={() => toggleDemoMode()} onconnectmobile={() => (showQRModal = true)} />
 	</main>
 	{:else}
 	<main class="grid-container" class:dense={isDense} in:fadeIn>
@@ -647,34 +648,10 @@
 					>
 						{attentionItems.length}{' '}<span class="attention-label">attention item{attentionItems.length === 1 ? '' : 's'}</span><span class="attention-label-short">attn</span>
 					</button>
-					<span class="project-count">{filteredSessions.length}</span>
-					<button
-						class="toggle-btn demo-toggle"
-						class:active={demoActive}
-						onclick={() => toggleDemoMode()}
-						title="Try with Sample Data (Cmd+D)"
-					>
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M10 2v7.31" />
-							<path d="M14 2v7.31" />
-							<path d="M8.5 2h7" />
-							<path d="M14 9.3c.7.4 1.3.9 1.8 1.5l3.8 4.4a3 3 0 0 1-2.3 4.8H6.7a3 3 0 0 1-2.3-4.8l3.8-4.4c.5-.6 1.1-1.1 1.8-1.5" />
-						</svg>
-						<span class="demo-label">DEMO</span>
-					</button>
-					{#if isTauri()}
-						<button
-							class="toggle-btn mobile-connect-btn"
-							onclick={() => (showQRModal = true)}
-							title="Connect Mobile Device"
-						>
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-								<line x1="12" y1="18" x2="12.01" y2="18" />
-							</svg>
-							<span class="mobile-label">MOBILE</span>
-						</button>
+					{#if demoActive}
+						<button class="demo-badge" onclick={() => toggleDemoMode()} title="Demo mode is on. Click to turn it off (Cmd+D)">Demo · exit</button>
 					{/if}
+					<span class="session-total" title="Sessions shown">{filteredSessions.length} session{filteredSessions.length === 1 ? '' : 's'}</span>
 					<div class="header-spacer"></div>
 					<select class="monitor-sort" aria-label="Sort sessions" bind:value={sortMode}>
 						<option value="attention">Attention first</option>
@@ -772,27 +749,18 @@
 
 			{#if filteredSessions.length === 0}
 				<div class="empty-state">
-					<div class="empty-visual">
-						<div class="empty-orb">
-							<div class="orb-core"></div>
-							<div class="orb-ring ring-1"></div>
-							<div class="orb-ring ring-2"></div>
-							<div class="orb-ring ring-3"></div>
-						</div>
+					<div class="empty-visual" aria-hidden="true">
+						<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+							<rect x="3" y="4" width="18" height="14" rx="2" />
+							<polyline points="7 10 10 13 7 16" />
+							<line x1="13" y1="16" x2="17" y2="16" />
+							<line x1="8" y1="21" x2="16" y2="21" />
+						</svg>
 					</div>
 					<div class="empty-content">
-						<h2>No {providerFilterLabel($providerFilter)} Sessions</h2>
-						<p>{ $providerFilter === 'all' ? 'Start a Claude Code, Codex, or Cursor Agent session' : `Start a ${providerFilterLabel($providerFilter)} session` }</p>
-						<div class="empty-hint">
-							<span class="hint-icon">
-								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-									<circle cx="12" cy="12" r="10" />
-									<path d="M12 16v-4" />
-									<path d="M12 8h.01" />
-								</svg>
-							</span>
-							Sessions are detected automatically
-						</div>
+						<h2>{ $providerFilter === 'all' ? 'No sessions yet' : `No ${providerFilterLabel($providerFilter)} sessions` }</h2>
+						<p>{ $providerFilter === 'all' ? 'Start a Claude Code, Codex, or Cursor Agent session in any terminal or editor.' : `Start a ${providerFilterLabel($providerFilter)} session in any terminal or editor.` }</p>
+						<p class="empty-hint">Sessions appear here automatically.</p>
 					</div>
 				</div>
 			{:else}
@@ -830,6 +798,9 @@
 										<span class="status-count">{bucketSessions.length}</span>
 									</div>
 									<div class="session-grid">
+						{#if bucketSessions.length === 0}
+											<div class="bucket-empty">No sessions</div>
+										{/if}
 						{#each bucketSessions as session, i (sessionKeyOf(session))}
 											<div
 												class="card-wrapper"
@@ -943,7 +914,7 @@
 	}
 
 	.tab-bar {
-		height: 28px;
+		height: 32px;
 		width: 100%;
 		flex-shrink: 0;
 		display: flex;
@@ -972,7 +943,7 @@
 		cursor: grab;
 	}
 
-	.global-provider-filter { display: flex; align-items: center; padding: 0 var(--space-sm); -webkit-app-region: no-drag; }
+	.global-provider-filter { display: flex; align-items: center; padding: 0 var(--space-sm); margin: 4px 0; -webkit-app-region: no-drag; }
 
 	/* Grip indicator — absolutely centered in the full window width.
 	   pointer-events: none so it never blocks tab button clicks. */
@@ -999,16 +970,16 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-xs);
-		padding: 0 var(--space-md);
+		padding: 0 var(--space-lg);
 		background: transparent;
 		border: none;
 		border-bottom: 2px solid transparent;
 		color: var(--text-muted);
 		cursor: pointer;
 		font-family: var(--font-pixel);
-		font-size: 10px;
-		letter-spacing: 0.08em;
-		transition: color 80ms ease-out, border-bottom-color 80ms ease-out;
+		font-size: 11px;
+		letter-spacing: 0.1em;
+		transition: color var(--transition-fast), border-bottom-color var(--transition-fast);
 		-webkit-app-region: no-drag;
 	}
 
@@ -1022,11 +993,21 @@
 	}
 
 	.tab-icon {
-		font-size: 8px;
+		font-size: 9px;
+		opacity: 0.8;
 	}
 
 	.tab-label {
-		font-size: 10px;
+		font-size: 11px;
+	}
+
+	.tab-divider {
+		align-self: center;
+		width: 1px;
+		height: 14px;
+		background: var(--border-default);
+		margin: 0 var(--space-xs);
+		-webkit-app-region: no-drag;
 	}
 
 	.grid-container {
@@ -1048,7 +1029,7 @@
 	.sections-container {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-3xl);
+		gap: var(--space-2xl);
 		margin: 0 auto;
 		width: 100%;
 	}
@@ -1056,7 +1037,7 @@
 	.project-section {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xl);
+		gap: var(--space-lg);
 	}
 
 	.project-header {
@@ -1064,8 +1045,8 @@
 		align-items: center;
 		gap: var(--space-md);
 		padding-bottom: var(--space-md);
-		border-bottom: 1px solid var(--text-primary);
-		margin-bottom: var(--space-md);
+		border-bottom: 1px solid var(--border-default);
+		margin-bottom: var(--space-xs);
 	}
 
 	.project-name {
@@ -1111,28 +1092,43 @@
 		color: var(--text-secondary);
 	}
 
+	.session-total {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+		white-space: nowrap;
+	}
+
+	.bucket-empty {
+		padding: var(--space-md);
+		border: 1px dashed var(--border-muted);
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-align: center;
+		opacity: 0.7;
+	}
+
 	.status-groups {
-		display: flex;
-		flex-direction: row;
-		gap: var(--space-xl);
-		overflow-x: auto;
-		padding-bottom: var(--space-lg);
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-lg);
+		align-items: start;
+		padding-bottom: var(--space-sm);
 	}
 
 	.status-group {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-md);
-		min-width: 350px;
-		max-width: 400px;
-		flex: 1;
+		min-width: 0;
 	}
 
 	.status-header {
 		display: flex;
 		align-items: center;
-		padding: var(--space-sm) var(--space-md);
-		background: rgba(255, 255, 255, 0.03);
+		padding: 10px var(--space-md);
+		background: rgba(255, 255, 255, 0.035);
 		border-left: 3px solid var(--border-default);
 		gap: var(--space-sm);
 	}
@@ -1149,13 +1145,10 @@
 		border-left: none;
 	}
 
-	.status-group.empty {
-		opacity: 0.5;
-	}
-
 	.status-group.empty .status-header {
 		background: transparent;
 		border-left-style: dashed;
+		opacity: 0.6;
 	}
 
 	.status-indicator {
@@ -1215,10 +1208,11 @@
 	}
 
 	.empty-visual {
-		position: relative;
-		width: 80px;
-		height: 80px;
+		width: 72px;
+		height: 72px;
 		border: 1px solid var(--border-default);
+		border-radius: var(--radius-md);
+		color: var(--text-muted);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -1233,17 +1227,6 @@
 		justify-content: center;
 	}
 
-	.orb-core {
-		width: 8px;
-		height: 8px;
-		background: var(--text-muted);
-		animation: pulse-glow 2s linear infinite;
-	}
-
-	.orb-ring {
-		display: none;
-	}
-
 	.empty-content {
 		display: flex;
 		flex-direction: column;
@@ -1252,38 +1235,22 @@
 	}
 
 	.empty-content h2 {
-		font-family: var(--font-pixel-grid);
-		font-size: 18px;
-		font-weight: 500;
+		font-family: var(--font-sans);
+		font-size: 20px;
+		font-weight: 600;
 		color: var(--text-primary);
-		text-transform: uppercase;
-		letter-spacing: 0.15em;
+		letter-spacing: -0.01em;
 	}
 
 	.empty-content p {
-		font-family: var(--font-mono);
 		font-size: 14px;
-		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		color: var(--text-secondary);
+		max-width: 42ch;
 	}
 
-	.empty-hint {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-sm);
-		margin-top: var(--space-md);
-		padding: var(--space-sm) var(--space-lg);
-		border: 1px solid var(--border-default);
-		font-family: var(--font-mono);
-		font-size: 13px;
-		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-	}
-
-	.hint-icon {
-		display: flex;
+	.empty-content p.empty-hint {
+		margin-top: var(--space-xs);
+		font-size: var(--text-sm);
 		color: var(--text-muted);
 	}
 
@@ -1316,7 +1283,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.monitor-sort:hover,
@@ -1344,7 +1311,7 @@
 		background: transparent;
 		color: var(--text-muted);
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.toggle-btn:hover {
@@ -1360,7 +1327,7 @@
 
 	.all-sessions-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
 		gap: var(--space-lg);
 	}
 
@@ -1375,61 +1342,28 @@
 		margin: 2px 4px;
 	}
 
-	.demo-toggle {
-		width: auto;
-		padding: 0 var(--space-sm);
-		gap: var(--space-xs);
-		color: var(--accent-amber);
-	}
-
-	.demo-toggle:hover {
-		color: var(--accent-amber);
-		background: rgba(255, 102, 0, 0.1);
-	}
-
-	.demo-toggle.active {
-		background: var(--accent-amber);
-		color: #000;
-		border-color: var(--accent-amber);
-	}
-
-	.demo-label {
-		font-family: var(--font-pixel);
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-	}
-
-	.mobile-connect-btn {
-		width: auto;
-		padding: 0 var(--space-sm);
-		gap: var(--space-xs);
-		color: var(--accent-blue);
-	}
-
-	.mobile-connect-btn:hover {
-		color: var(--accent-blue);
-		background: rgba(0, 112, 243, 0.1);
-	}
-
-	.mobile-label {
-		font-family: var(--font-pixel);
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.05em;
-	}
-
 	.demo-badge {
 		font-family: var(--font-mono);
 		font-size: 10px;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--accent-amber);
-		background: rgba(255, 102, 0, 0.12);
-		padding: 2px 6px;
-		border: 1px solid var(--accent-amber);
+		background: rgba(255, 102, 0, 0.1);
+		padding: 4px 8px;
+		border: 1px solid color-mix(in srgb, var(--accent-amber) 50%, transparent);
+		border-radius: var(--radius-sm);
 		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		letter-spacing: 0.08em;
 		line-height: 1;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 768px) {
+		.demo-badge { padding: 4px 6px; }
+	}
+
+	.demo-badge:hover {
+		background: rgba(255, 102, 0, 0.2);
 	}
 
 	.empty-header-row {
@@ -1495,6 +1429,12 @@
 		padding-left: var(--space-xl);
 	}
 
+	@media (max-width: 1000px) {
+		.status-groups {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	/* ── Mobile Responsive ─────────────────────────────────────── */
 	@media (max-width: 768px) {
 		.tab-bar {
@@ -1528,8 +1468,7 @@
 
 		/* Stack status groups vertically on mobile */
 		.status-groups {
-			flex-direction: column;
-			overflow-x: visible;
+			grid-template-columns: minmax(0, 1fr);
 			padding-bottom: 0;
 		}
 
@@ -1568,16 +1507,13 @@
 		}
 
 		/* The short attention label makes room for the sort control. */
+		.system-section .session-total { display: none; }
 		.system-section .attention-label { display: none; }
 		.system-section .attention-label-short { display: inline; }
 
 		.toggle-btn {
 			width: 32px;
 			height: 32px;
-		}
-
-		.demo-toggle {
-			padding: 0 var(--space-xs);
 		}
 
 		/* Dense: header controls on one line, tiles nearly edge to edge. */
@@ -1594,8 +1530,7 @@
 
 		.dense .system-section .project-name,
 		.dense .system-section .project-count,
-		.dense .demo-label,
-		.dense .mobile-label {
+		.dense .session-total {
 			display: none;
 		}
 
@@ -1696,7 +1631,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		cursor: pointer;
-		transition: all var(--transition-fast);
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 		margin-top: var(--space-xs);
 	}
 

@@ -187,7 +187,7 @@
 		gap: 3px;
 		padding: 6px var(--space-sm) 6px var(--space-md);
 		cursor: pointer;
-		transition: all var(--transition-fast);
+		transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 		border: 1px solid transparent;
 	}
 

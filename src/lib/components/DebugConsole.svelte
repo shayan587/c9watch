@@ -170,7 +170,7 @@
 		letter-spacing: 0.08em;
 		padding: 2px 8px;
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.console-btn:hover {

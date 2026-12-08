@@ -203,6 +203,12 @@
 			</div>
 		{/if}
 
+		{#if !compact}
+			<div class="status-label" style="color: {statusColor}">
+				{statusLabel}
+			</div>
+		{/if}
+
 		<!-- Project & Stats Row -->
 			<div class="stats-row">
 				<div class="badge-group">
@@ -215,7 +221,7 @@
 						reasoningEffort={$monitorCardPreferences.reasoningEffort ? session.reasoningEffort : null}
 					/>
 					{#if $monitorCardPreferences.workingDuration && session.status === SessionStatus.Working}
-						<WorkingDuration sessionKey={sessionKeyOf(session)} turnStartedAt={session.turnStartedAtMs} {compact} />
+						<WorkingDuration sessionKey={sessionKeyOf(session)} turnStartedAt={session.turnStartedAtMs} compact />
 					{/if}
 					<span class="session-name-badge">{session.sessionName}</span>
 				{#if isBackground}
@@ -274,10 +280,6 @@
 				</div>
 			{/if}
 
-			<!-- Status Label -->
-			<div class="status-label" style="color: {statusColor}">
-				{statusLabel}
-			</div>
 		{/if}
 
 		{#if !compact}
@@ -309,7 +311,7 @@
 							<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
 							<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
 						</svg>
-						RENAME
+						Rename
 						</button>
 						{/if}
 						{#if canStop}
@@ -317,7 +319,7 @@
 						<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 							<rect x="6" y="6" width="12" height="12" rx="1" />
 						</svg>
-						STOP
+						Stop
 						</button>
 						{/if}
 						{#if canOpen}
@@ -327,7 +329,7 @@
 							<polyline points="15 3 21 3 21 9" />
 							<line x1="10" y1="14" x2="21" y2="3" />
 						</svg>
-						{session.openTarget === 'project' ? 'PROJECT' : sessionReturnKind(session) === 'native' ? 'FOCUS' : 'APP'}
+						{session.openTarget === 'project' ? 'Project' : sessionReturnKind(session) === 'native' ? 'Focus' : 'App'}
 						</button>
 						{/if}
 					</div>
@@ -355,7 +357,7 @@
 		position: relative;
 		display: flex;
 		gap: var(--space-lg);
-		padding: var(--space-lg);
+		padding: var(--space-lg) var(--space-lg) var(--space-md);
 		background: var(--bg-card);
 		border: 1px solid var(--border-default);
 		cursor: pointer;
@@ -364,13 +366,13 @@
 		transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 		text-align: left;
 		width: 100%;
-		height: 235px;
+		min-height: 235px;
 	}
 
 
 	.session-card:hover {
-		border-color: var(--text-muted);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+		border-color: #4a4a4a;
+		box-shadow: var(--shadow-card-hover);
 		background: var(--bg-card-hover);
 	}
 
@@ -386,7 +388,9 @@
 	.card-header {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm);
+		flex-wrap: wrap;
+		row-gap: 6px;
+		column-gap: var(--space-sm);
 	}
 
 	.card-main-title {
@@ -471,8 +475,10 @@
 	.badge-group {
 		display: inline-flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: var(--space-xs);
 		min-width: 0;
+		flex: 1 1 auto;
 	}
 
 	/* Single-color health badges: state is carried by the text label, not hue. */
@@ -565,18 +571,33 @@
 		font-size: 12px;
 		font-weight: 500;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
 
 	/* Status Label */
 	.status-label {
+		display: flex;
+		align-items: center;
+		gap: 6px;
 		font-family: var(--font-mono);
-		font-size: 12px;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		margin-top: -2px;
+	}
+
+	.status-label::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+		flex-shrink: 0;
+	}
+
+	.session-card.compact .status-label::before {
+		display: none;
 	}
 
 	/* Away Summary (replaces the 2-line task preview, so the card does not grow) */
@@ -640,7 +661,6 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -651,7 +671,6 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		white-space: nowrap;
 	}
@@ -663,7 +682,7 @@
 	/* Card Actions */
 	.stats-row {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
 		gap: var(--space-md);
 	}
@@ -672,13 +691,16 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-md);
+		margin-left: auto;
+		flex-shrink: 0;
+		min-height: 22px;
 	}
 
 	.card-actions-container {
 		margin-top: auto;
 		display: flex;
 		justify-content: flex-end;
-		padding-top: var(--space-sm);
+		padding-top: var(--space-md);
 	}
 
 	.card-actions {
@@ -690,16 +712,16 @@
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		padding: 4px 8px;
+		padding: 5px 10px;
 		background: var(--bg-base);
 		border: 1px solid var(--border-default);
-		color: var(--text-muted);
+		color: var(--text-secondary);
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: var(--text-xs);
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+		letter-spacing: 0.02em;
+		border-radius: var(--radius-sm);
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 		cursor: pointer;
 	}
 
@@ -709,9 +731,15 @@
 		border-color: var(--text-muted);
 	}
 
+	.action-btn.danger {
+		color: color-mix(in srgb, var(--accent-red) 70%, var(--text-muted));
+		margin-right: var(--space-xs);
+	}
+
 	.action-btn.danger:hover {
-		color: var(--status-permission);
-		border-color: var(--status-permission);
+		color: var(--accent-red);
+		border-color: var(--accent-red);
+		background: color-mix(in srgb, var(--accent-red) 10%, var(--bg-base));
 	}
 
 	.action-btn.primary {
@@ -794,7 +822,7 @@
 		width: 28px;
 		height: 28px;
 		justify-content: center;
-		border-radius: 4px;
+		border-radius: var(--radius-md);
 	}
 
 	/* ── Mobile Responsive ─────────────────────────────────────── */

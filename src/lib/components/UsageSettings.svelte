@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Toggle from './Toggle.svelte';
 	import { usagePreferences, saveUsagePreferences, type UsagePreferences, type UsageProvider } from '$lib/stores/usage-preferences';
 	import UsageIndicator from './UsageIndicator.svelte';
 	let error = $state<string | null>(null);
@@ -37,12 +38,12 @@
 		</div>
 	</div>
 	<div class="setting-row"><span>Provider icons<small>Show each provider’s icon inside its indicator.</small></span>
-		<button class:active={$usagePreferences.icons} aria-label="Provider icons" aria-pressed={$usagePreferences.icons} onclick={() => update({ icons: !$usagePreferences.icons })}>{$usagePreferences.icons ? 'On' : 'Off'}</button>
+		<Toggle checked={$usagePreferences.icons} label="Provider icons" onchange={(v) => update({ icons: v })} />
 	</div>
 	<div class="provider-group" role="group" aria-labelledby="usage-providers">
 		<h3 id="usage-providers">Visible subscriptions</h3>
 		{#each providers as provider}
-			<div class="provider-row"><span>{provider.name}</span><button class:active={$usagePreferences.providers[provider.id]} aria-label={provider.name} aria-pressed={$usagePreferences.providers[provider.id]} onclick={() => update({ providers: { ...$usagePreferences.providers, [provider.id]: !$usagePreferences.providers[provider.id] } })}>{$usagePreferences.providers[provider.id] ? 'On' : 'Off'}</button></div>
+			<div class="provider-row"><span>{provider.name}</span><Toggle checked={$usagePreferences.providers[provider.id]} label={provider.name} onchange={(v) => update({ providers: { ...$usagePreferences.providers, [provider.id]: v } })} /></div>
 		{/each}
 	</div>
 	<p class="save-note">Changes are saved automatically.</p>
@@ -61,7 +62,7 @@
 	.preview-caption { font: 12px/1.5 var(--font-mono); color: var(--text-description); }
 	.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: 1px solid var(--border-default); }
 	small { display: block; max-width: 42ch; margin-top: var(--space-xs); }
-	button { flex-shrink: 0; min-width: 42px; padding: 4px var(--space-sm); border: 1px solid var(--border-default); border-radius: 0; background: transparent; color: var(--text-description); font: 11px/1.5 var(--font-pixel); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; transition: color var(--transition-fast), background var(--transition-fast); }
+	button { flex-shrink: 0; min-width: 42px; padding: 4px var(--space-sm); border: 1px solid var(--border-default); border-radius: 0; background: transparent; color: var(--text-description); font: 500 12px/1.5 var(--font-sans); letter-spacing: 0; border-radius: var(--radius-sm); cursor: pointer; transition: color var(--transition-fast), background var(--transition-fast); }
 	button:hover { background: rgba(255,255,255,.08); color: var(--text-primary); }
 	button.active { background: rgba(255,255,255,.1); color: var(--text-primary); }
 	button:focus-visible { outline: 1px solid var(--border-focus); outline-offset: 0; }

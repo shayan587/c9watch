@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Toggle from './Toggle.svelte';
 	import { onMount } from 'svelte';
 	import {
 		getRemoteAccess,
@@ -92,13 +93,7 @@
 	{:else}
 		<div class="setting-row">
 			<span>LAN access<small>Off: only this Mac can connect. On: devices on your network can connect after pairing with a code from Connect Mobile.</small></span>
-			<button
-				class:active={remote.lanEnabled}
-				aria-label="LAN access"
-				aria-pressed={remote.lanEnabled}
-				disabled={busy}
-				onclick={() => save({ lanEnabled: !remote!.lanEnabled })}
-			>{busy ? '…' : remote.lanEnabled ? 'On' : 'Off'}</button>
+			<Toggle checked={remote.lanEnabled} label="LAN access" disabled={busy} onchange={(v) => save({ lanEnabled: v })} />
 		</div>
 		{#if remote.lanEnabled}
 			<div class="warning">
@@ -115,23 +110,11 @@
 		{/if}
 		<div class="setting-row">
 			<span>Conversations over remote<small>Off: remote devices see session cards only. No transcripts, prompts, replies or pending tool input leave this Mac.</small></span>
-			<button
-				class:active={remote.allowConversation}
-				aria-label="Conversations over remote"
-				aria-pressed={remote.allowConversation}
-				disabled={busy}
-				onclick={() => save({ allowConversation: !remote!.allowConversation })}
-			>{busy ? '…' : remote.allowConversation ? 'On' : 'Off'}</button>
+			<Toggle checked={remote.allowConversation} label="Conversations over remote" disabled={busy} onchange={(v) => save({ allowConversation: v })} />
 		</div>
 		<div class="setting-row">
 			<span>Open terminal from remote<small>On: a remote device can bring a session's terminal or editor window to the front on this Mac.</small></span>
-			<button
-				class:active={remote.allowOpen}
-				aria-label="Open terminal from remote"
-				aria-pressed={remote.allowOpen}
-				disabled={busy}
-				onclick={() => save({ allowOpen: !remote!.allowOpen })}
-			>{busy ? '…' : remote.allowOpen ? 'On' : 'Off'}</button>
+			<Toggle checked={remote.allowOpen} label="Open terminal from remote" disabled={busy} onchange={(v) => save({ allowOpen: v })} />
 		</div>
 		<div class="hosts-group">
 			<label for="remote-extra-hosts">Extra allowed hosts<small>Other host names this server answers to, one per line, as host or host:port. Leave empty unless you reach c9watch through a proxy you run.</small></label>
@@ -170,9 +153,8 @@
 	.state-msg { font: 13px var(--font-mono); text-transform: uppercase; color: var(--text-muted); text-align: center; padding: var(--space-xl) 0; }
 	.setting-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: 1px solid var(--border-default); }
 	small { display: block; max-width: 52ch; margin-top: var(--space-xs); }
-	button { flex-shrink: 0; min-width: 42px; padding: 4px var(--space-sm); border: 1px solid var(--border-default); border-radius: 0; background: transparent; color: var(--text-description); font: 11px/1.5 var(--font-pixel); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; transition: color var(--transition-fast), background var(--transition-fast); }
+	button { flex-shrink: 0; min-width: 42px; padding: 4px var(--space-sm); border: 1px solid var(--border-default); border-radius: 0; background: transparent; color: var(--text-description); font: 500 12px/1.5 var(--font-sans); letter-spacing: 0; border-radius: var(--radius-sm); cursor: pointer; transition: color var(--transition-fast), background var(--transition-fast); }
 	button:hover:not(:disabled) { background: rgba(255,255,255,.08); color: var(--text-primary); }
-	button.active { background: rgba(255,255,255,.1); color: var(--text-primary); }
 	button:disabled { opacity: .5; cursor: not-allowed; }
 	button:focus-visible, textarea:focus-visible { outline: 1px solid var(--border-focus); outline-offset: 0; }
 	.warning { margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg); border: 1px solid color-mix(in srgb, var(--accent-amber) 40%, transparent); background: color-mix(in srgb, var(--accent-amber) 8%, transparent); color: var(--accent-amber); font-size: 13px; line-height: 1.55; }

@@ -422,6 +422,7 @@
 					<div
 						class="group-header"
 						onclick={() => toggleProjectCollapse(group.project)}
+						onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleProjectCollapse(group.project); } }}
 						role="button"
 						tabindex="0"
 						aria-label={collapsedProjects.has(group.project) ? 'Expand group' : 'Collapse group'}
@@ -574,7 +575,6 @@
 
 	.search-input::placeholder {
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -617,7 +617,6 @@
 		font-family: var(--font-mono);
 		font-size: 13px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		padding: var(--space-xl) 0;
 		text-align: center;
@@ -771,7 +770,6 @@
 		font-family: var(--font-mono);
 		font-size: 11px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 

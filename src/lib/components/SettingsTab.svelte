@@ -5,6 +5,7 @@
 	import RemoteAccessSettings from './RemoteAccessSettings.svelte';
 	import UsageSettings from './UsageSettings.svelte';
 	import MonitorCardSettings from './MonitorCardSettings.svelte';
+	import Toggle from './Toggle.svelte';
 	import { renderPlainMarkdown } from '$lib/markdown';
 	import { openUrl } from '$lib/data/platform';
 	import { isTauri } from '$lib/ws';
@@ -21,8 +22,16 @@
 		startDownloadAndInstall
 	} from '$lib/stores/updater';
 
+	interface Props {
+		demoActive?: boolean;
+		ontoggledemo?: () => void;
+		onconnectmobile?: () => void;
+	}
+
+	let { demoActive = false, ontoggledemo, onconnectmobile }: Props = $props();
+
 	let checking = $state(false);
-	let activeSection = $state<'notifications' | 'usage' | 'monitor' | 'integration' | 'remote' | 'about'>('notifications');
+	let activeSection = $state<'notifications' | 'usage' | 'monitor' | 'integration' | 'remote' | 'tools' | 'about'>('notifications');
 	let nativeNotifications = $state(false);
 	let justChecked = $state(false);
 
@@ -98,6 +107,7 @@
             <button class:active={activeSection === 'monitor'} aria-current={activeSection === 'monitor' ? 'page' : undefined} onclick={() => activeSection = 'monitor'}>Monitor</button>
             {#if isTauri()}<button class:active={activeSection === 'integration'} aria-current={activeSection === 'integration' ? 'page' : undefined} onclick={() => activeSection = 'integration'}>Integration</button>{/if}
             {#if isTauri()}<button class:active={activeSection === 'remote'} aria-current={activeSection === 'remote' ? 'page' : undefined} onclick={() => activeSection = 'remote'}>Remote access</button>{/if}
+            <button class:active={activeSection === 'tools'} aria-current={activeSection === 'tools' ? 'page' : undefined} onclick={() => activeSection = 'tools'}>Demo &amp; mobile</button>
             <button class:active={activeSection === 'about'} aria-current={activeSection === 'about' ? 'page' : undefined} onclick={() => activeSection = 'about'}>About &amp; updates</button>
         </nav>
         <div class="content"><div class="settings-body">
@@ -106,6 +116,21 @@
         <div hidden={activeSection !== 'monitor'}><MonitorCardSettings /></div>
         {#if isTauri()}<div hidden={activeSection !== 'integration'}><IntegrationSettings /></div>{/if}
         {#if isTauri()}<div hidden={activeSection !== 'remote'}><RemoteAccessSettings /></div>{/if}
+        <div hidden={activeSection !== 'tools'}>
+            <section class="tools-panel" aria-labelledby="tools-title">
+                <h2 id="tools-title" class="panel-title">Demo &amp; mobile</h2>
+                <div class="tool-row">
+                    <span>Sample data<small>Fill the dashboard with made-up sessions to try c9watch or take screenshots. Shortcut: Cmd+D.</small></span>
+                    <Toggle checked={demoActive} label="Sample data" onchange={() => ontoggledemo?.()} />
+                </div>
+                {#if isTauri()}
+                    <div class="tool-row">
+                        <span>Connect a mobile device<small>Show a QR code to monitor your sessions from a phone on your network. Turn on LAN access under Remote access first.</small></span>
+                        <button class="btn-ghost" onclick={() => onconnectmobile?.()}>Show QR code</button>
+                    </div>
+                {/if}
+            </section>
+        </div>
         <div class="about-panel" hidden={activeSection !== 'about'}>
 		<div class="group" >
 			<div class="group-title group-title--lg">Version</div>
@@ -278,7 +303,6 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--text-primary);
-		text-transform: uppercase;
 		letter-spacing: 0.08em;
 	}
 
@@ -323,11 +347,10 @@
 		font-family: var(--font-pixel);
 		font-size: 10px;
 		font-weight: 600;
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		padding: 5px 10px;
 		cursor: pointer;
-		transition: all var(--transition-fast);
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.btn-ghost:hover:not(:disabled) {
@@ -347,11 +370,10 @@
 		font-family: var(--font-pixel);
 		font-size: 10px;
 		font-weight: 600;
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		padding: 6px 12px;
 		cursor: pointer;
-		transition: all var(--transition-fast);
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.btn-primary:hover:not(:disabled) {
@@ -372,7 +394,6 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		padding: var(--space-md);
 		text-align: center;
@@ -476,7 +497,6 @@
 		font-family: var(--font-mono);
 		font-size: 11px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -505,7 +525,6 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -526,7 +545,7 @@
     .group { border-top: 1px solid var(--border-default); padding-top: var(--space-xl); }
     .group-title, .group-title--lg { font-family: var(--font-pixel); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border: 0; color: var(--text-primary); }
     .mono, .status-text, .version-diff, .notes-state, .state-line, .progress-label { font-size: 13px; text-transform: none; letter-spacing: normal; }
-    .btn-ghost, .btn-primary { font-family: var(--font-pixel); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 4px var(--space-sm); }
+    .btn-ghost, .btn-primary { font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0; padding: 6px var(--space-md); border-radius: var(--radius-sm); }
     .markdown-body { font-size: 15px; }
     .markdown-body :global(h1), .markdown-body :global(h2), .markdown-body :global(h3) { font-family: var(--font-sans); font-size: 16px; text-transform: none; letter-spacing: normal; color: var(--text-primary); }
     .status-text--dim, .notes-state, .state-line, .progress-label { color: var(--text-secondary); }
@@ -535,17 +554,20 @@
     @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; animation: none; } }
 
     .settings-shell { display: flex; flex: 1; min-height: 0; }
-    .settings-nav { width: 200px; min-width: 160px; flex-shrink: 0; border-right: 1px solid var(--border-default); }
-    .settings-nav button { display: block; width: 100%; text-align: left; padding: var(--space-sm) var(--space-md); border: 0; border-bottom: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); font: 12px/1.5 var(--font-mono); cursor: pointer; }
-    .settings-nav button:hover { background: rgba(255,255,255,.03); color: var(--text-primary); }
-    .settings-nav button.active { background: rgba(255,255,255,.08); color: var(--text-primary); }
-    .settings-nav button.active { box-shadow: inset 2px 0 var(--border-focus); }
-    .content { min-width: 0; }
+    .settings-nav { width: 200px; min-width: 160px; flex-shrink: 0; border-right: 1px solid var(--border-default); padding-right: var(--space-sm); display: flex; flex-direction: column; gap: 2px; }
+    .settings-nav button { display: block; width: 100%; text-align: left; padding: 9px var(--space-md); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 13px/1.4 var(--font-sans); cursor: pointer; transition: background-color var(--transition-fast), color var(--transition-fast); }
+    .settings-nav button:hover { background: rgba(255,255,255,.04); color: var(--text-primary); }
+    .settings-nav button.active { background: rgba(255,255,255,.08); color: var(--text-primary); font-weight: 500; box-shadow: inset 2px 0 var(--border-focus); }
+    .content { min-width: 0; padding-bottom: var(--space-3xl); }
+    .tools-panel { width: 100%; color: var(--text-primary); }
+    .panel-title { margin: 0 0 var(--space-xl); font: 600 13px/1.5 var(--font-pixel); text-transform: uppercase; letter-spacing: .1em; }
+    .tool-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); padding: var(--space-lg) 0; border-bottom: 1px solid var(--border-default); }
+    .tool-row small { display: block; max-width: 52ch; margin-top: var(--space-xs); color: var(--text-description); font-size: 13px; line-height: 1.55; }
     .about-panel > .group:first-child { border-top: 0; padding-top: 0; }
     .about-panel > .group + .group { margin-top: var(--space-xl); }
     @media (max-width: 680px) {
         .settings-shell { flex-direction: column; }
-        .settings-nav { width: 100%; display: flex; border-right: 0; border-bottom: 1px solid var(--border-default); padding: 0 0 var(--space-sm); margin-bottom: var(--space-md); }
+        .settings-nav { width: 100%; flex-direction: row; flex-wrap: wrap; padding-right: 0; border-right: 0; border-bottom: 1px solid var(--border-default); padding: 0 0 var(--space-sm); margin-bottom: var(--space-md); }
         .settings-nav button { width: auto; }
         .settings-nav button.active { box-shadow: inset 0 -1px var(--border-focus); }
     }

@@ -224,7 +224,6 @@
 		font-family: var(--font-mono);
 		font-size: 13px;
 		color: var(--text-muted);
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		padding: var(--space-xl) 0;
 		text-align: center;
@@ -279,7 +278,7 @@
 		text-align: left;
 		font-family: var(--font-mono);
 		font-size: 12px;
-		transition: all 0.15s ease;
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.project-item:hover {
@@ -351,9 +350,9 @@
 		padding: var(--space-sm) var(--space-md);
 		background: rgba(255, 255, 255, 0.03);
 		border: 1px solid var(--border-default);
-		border-radius: 6px;
+		border-radius: var(--radius-md);
 		cursor: pointer;
-		transition: all 0.15s ease;
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 	}
 
 	.claude-cmd:hover {
@@ -376,7 +375,6 @@
 		font-weight: 600;
 		color: var(--accent);
 		flex-shrink: 0;
-		text-transform: uppercase;
 		letter-spacing: 0.05em;
 	}
 
@@ -384,7 +382,7 @@
 		margin-top: var(--space-sm);
 		padding: var(--space-sm) var(--space-md);
 		border: 1px solid var(--border-default);
-		border-radius: 6px;
+		border-radius: var(--radius-md);
 		font-family: var(--font-mono);
 		font-size: 11px;
 		color: var(--text-muted);
@@ -477,7 +475,7 @@
 	.markdown-body :global(code) {
 		background: rgba(255, 255, 255, 0.06);
 		padding: 2px 5px;
-		border-radius: 3px;
+		border-radius: var(--radius-md);
 		font-size: 13px;
 		font-family: var(--font-mono);
 	}
@@ -490,7 +488,7 @@
 	.markdown-body :global(.code-block-wrapper) {
 		margin: var(--space-md) 0;
 		border: 1px solid var(--border-default);
-		border-radius: 6px;
+		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 

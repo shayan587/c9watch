@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Toggle from './Toggle.svelte';
     import { onMount } from 'svelte';
     import { invoke } from '$lib/data/commands';
     import { notificationPermission, checkNotificationPermission } from '$lib/stores/sessions';
@@ -42,13 +43,13 @@
     {#if prefs}
         <div class="settings-layout">
             <fieldset disabled={busy}>
-                <div class="row master"><span>Notifications<small>For all providers on this Mac.</small></span><button class="choice" class:active={prefs.enabled} aria-label="Enable notifications" aria-pressed={prefs.enabled} onclick={() => { if (prefs) prefs.enabled = !prefs.enabled; }}>{prefs.enabled ? 'On' : 'Off'}</button></div>
+                <div class="row master"><span>Notifications<small>For all providers on this Mac.</small></span><Toggle checked={prefs.enabled} label="Enable notifications" onchange={(v) => { if (prefs) prefs.enabled = v; }} /></div>
                 {#if !prefs.enabled}<p class="off-note">Notifications are off. Your choices below will be kept.</p>{/if}
                 <div class="setting-group events" role="group" aria-labelledby="event-heading">
                     <h3 id="event-heading">Notify me when</h3>
-                    <div class="event-row"><span>A reply is ready</span><button class="choice" class:active={prefs.replyReady} aria-label="A reply is ready" aria-pressed={prefs.replyReady} onclick={() => { if (prefs) prefs.replyReady = !prefs.replyReady; }}>{prefs.replyReady ? 'On' : 'Off'}</button></div>
-                    <div class="event-row"><span>An agent asks a question</span><button class="choice" class:active={prefs.questions} aria-label="An agent asks a question" aria-pressed={prefs.questions} onclick={() => { if (prefs) prefs.questions = !prefs.questions; }}>{prefs.questions ? 'On' : 'Off'}</button></div>
-                    <div class="event-row"><span>A tool needs permission</span><button class="choice" class:active={prefs.permissions} aria-label="A tool needs permission" aria-pressed={prefs.permissions} onclick={() => { if (prefs) prefs.permissions = !prefs.permissions; }}>{prefs.permissions ? 'On' : 'Off'}</button></div>
+                    <div class="event-row"><span>A reply is ready</span><Toggle checked={prefs.replyReady} label="A reply is ready" onchange={(v) => { if (prefs) prefs.replyReady = v; }} /></div>
+                    <div class="event-row"><span>An agent asks a question</span><Toggle checked={prefs.questions} label="An agent asks a question" onchange={(v) => { if (prefs) prefs.questions = v; }} /></div>
+                    <div class="event-row"><span>A tool needs permission</span><Toggle checked={prefs.permissions} label="A tool needs permission" onchange={(v) => { if (prefs) prefs.permissions = v; }} /></div>
                 </div>
                 <div class="setting-group">
                     <h3>Content detail</h3>
@@ -58,7 +59,7 @@
                     </div>
                     <p class="hint">{prefs.detail === 'brief' ? 'Event and session only.' : 'Includes conversation text and commands.'}</p>
                 </div>
-                <div class="row"><span>Play a sound<small>Allow sounds in macOS notification settings too.</small></span><button class="choice" class:active={prefs.sound} aria-label="Play a sound" aria-pressed={prefs.sound} onclick={() => { if (prefs) prefs.sound = !prefs.sound; }}>{prefs.sound ? 'On' : 'Off'}</button></div>
+                <div class="row"><span>Play a sound<small>Allow sounds in macOS notification settings too.</small></span><Toggle checked={prefs.sound} label="Play a sound" onchange={(v) => { if (prefs) prefs.sound = v; }} /></div>
                 <div class="row cooldown"><label for="notification-cooldown">Cooldown<small>Between the same event in a session.<br />Use 0 for no delay.</small></label><div class="number-control"><input id="notification-cooldown" type="number" min="0" max="600" step="1" bind:value={prefs.cooldownSeconds} aria-label="Cooldown in seconds" /><span>sec</span></div></div>
                 {#if !Number.isInteger(prefs.cooldownSeconds) || prefs.cooldownSeconds < 0 || prefs.cooldownSeconds > 600}<p class="error" role="alert">Enter a whole number from 0 to 600 seconds.</p>{/if}
             </fieldset>
@@ -94,7 +95,7 @@
     /* History pressed-button and segmented-option surfaces; text labels remain readable Sans. */
     .event-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding: var(--space-xs) 0; }
     .detail-options { display: inline-flex; border: 1px solid var(--border-default); margin-bottom: var(--space-sm); }
-    button.choice { padding: 4px var(--space-sm); min-width: 42px; border: 1px solid var(--border-default); font-family: var(--font-pixel); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); }
+    button.choice { padding: 4px var(--space-sm); min-width: 42px; border: 1px solid var(--border-default); font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0; border-radius: var(--radius-sm); color: var(--text-secondary); }
     .detail-options button.choice { border: 0; }
     button.choice:hover:not(:disabled) { background: rgba(255,255,255,.08); color: var(--text-primary); }
     button.choice.active { background: rgba(255,255,255,.1); color: var(--text-primary); }
@@ -109,7 +110,7 @@
     .preview p { color: var(--text-secondary); }
     .test { width: 100%; display: flex; justify-content: space-between; margin-bottom: 12px; }
     /* Cost scale-trigger action; no fixed form-wide height. */
-    button { cursor: pointer; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-default); padding: 4px var(--space-sm); font: 11px/1.5 var(--font-pixel); text-transform: uppercase; letter-spacing: .05em; transition: color var(--transition-fast), border-color var(--transition-fast); }
+    button { cursor: pointer; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-default); padding: 4px var(--space-sm); font: 500 12px/1.5 var(--font-sans); letter-spacing: 0; border-radius: var(--radius-sm); transition: color var(--transition-fast), border-color var(--transition-fast); }
     button:hover:not(:disabled) { color: var(--text-primary); border-color: var(--text-muted); }
     button.primary { color: var(--text-primary); border-color: var(--text-secondary); }
     button:disabled { opacity: .5; cursor: default; }

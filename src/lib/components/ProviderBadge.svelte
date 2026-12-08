@@ -23,7 +23,7 @@
 	.provider-stack { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 	.provider-badge, .surface-badge {
 		display: inline-flex; align-items: center; height: 18px; padding: 0 6px;
-		border: 1px solid var(--border-default); border-radius: 2px;
+		border: 1px solid var(--border-default); border-radius: var(--radius-sm);
 		font-family: var(--font-mono); font-size: 8px; font-weight: 700;
 		letter-spacing: .08em; white-space: nowrap; color: var(--text-muted);
 		background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);

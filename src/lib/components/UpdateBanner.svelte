@@ -82,10 +82,9 @@
 		font-family: var(--font-pixel);
 		font-size: 10px;
 		font-weight: 600;
-		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		cursor: pointer;
-		transition: all var(--transition-fast);
+		transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 		white-space: nowrap;
 	}
 

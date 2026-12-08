@@ -778,6 +778,7 @@
 						<div
 							class="group-header"
 							onclick={() => toggleProjectCollapse(proj.project)}
+						onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleProjectCollapse(proj.project); } }}
 							role="button"
 							tabindex="0"
 							aria-label={collapsedProjects.has(proj.project) ? 'Expand project' : 'Collapse project'}
@@ -1195,6 +1196,7 @@
 	.vchart-area {
 		display: flex;
 		align-items: flex-end;
+		justify-content: center;
 		gap: 8px;
 		height: 180px;
 		padding: var(--space-sm) 0;
@@ -1215,6 +1217,7 @@
 
 	.vchart-col {
 		flex: 1;
+		max-width: 96px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;

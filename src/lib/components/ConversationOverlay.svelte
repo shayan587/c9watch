@@ -166,7 +166,7 @@
 			z-index: 1010;
 			pointer-events: auto;
 			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-			transition: all 0.2s ease;
+			transition: background-color var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal), transform var(--transition-normal);
 		}
 
 		.nav-fab:active {
@@ -229,7 +229,7 @@
 			width: 36px;
 			height: 4px;
 			background: var(--border-default);
-			border-radius: 2px;
+			border-radius: var(--radius-sm);
 		}
 	}
 </style>
